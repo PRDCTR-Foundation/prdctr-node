@@ -54,10 +54,10 @@ jobs:
         run: |
           cargo build --locked --release
           mkdir -p dist
-          cp target/release/predictor-node dist/
+          cp target/release/prdctr-node dist/
           find ./target -name predictor_runtime.compact.compressed.wasm -exec cp {} dist/predictor_runtime.compact.compressed.wasm \;
           # Generate sha256 checksums
-          (cd dist && sha256sum predictor-node > predictor-node.sha256)
+          (cd dist && sha256sum prdctr-node > prdctr-node.sha256)
           (cd dist && sha256sum predictor_runtime.compact.compressed.wasm > predictor_runtime.compact.compressed.wasm.sha256)
 
       - name: Upload build artifacts

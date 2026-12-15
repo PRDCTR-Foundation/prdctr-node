@@ -1,7 +1,7 @@
-# predictor-node
+# prdctr-node
 
-[![cargo-build](https://github.com/Galactic-Media-Management/predictor-node/actions/workflows/cargo-build.yml/badge.svg?branch=main)](https://github.com/Galactic-Media-Management/predictor-node/actions/workflows/cargo-build.yml?query=branch%3Amain)
-[![cargo-test](https://github.com/Galactic-Media-Management/predictor-node/actions/workflows/cargo-test.yml/badge.svg?branch=main)](https://github.com/Galactic-Media-Management/predictor-node/actions/workflows/cargo-test.yml?query=branch%3Amain)
+[![cargo-build](https://github.com/PRDCTR-Foundation/prdctr-node/actions/workflows/cargo-build.yml/badge.svg?branch=main)](https://github.com/PRDCTR-Foundation/prdctr-node/actions/workflows/cargo-build.yml?query=branch%3Amain)
+[![cargo-test](https://github.com/PRDCTR-Foundation/prdctr-node/actions/workflows/cargo-test.yml/badge.svg?branch=main)](https://github.com/PRDCTR-Foundation/prdctr-node/actions/workflows/cargo-test.yml?query=branch%3Amain)
 
 Predictor: A prediction market AppChain enabled by polkadot-sdk framework
 
@@ -44,7 +44,7 @@ After you build the project, you can use the following command to explore its
 parameters and subcommands:
 
 ```sh
-./target/release/predictor-node -h
+./target/release/prdctr-node -h
 ```
 
 You can generate and view the [Rust
@@ -61,19 +61,19 @@ The following command starts a single-node development chain that doesn't
 persist state:
 
 ```sh
-./target/release/predictor-node --dev
+./target/release/prdctr-node --dev
 ```
 
 To purge the development chain's state, run the following command:
 
 ```sh
-./target/release/predictor-node purge-chain --dev
+./target/release/prdctr-node purge-chain --dev
 ```
 
 To start the development chain with detailed logging, run the following command:
 
 ```sh
-RUST_BACKTRACE=1 ./target/release/predictor-node -ldebug --dev
+RUST_BACKTRACE=1 ./target/release/prdctr-node -ldebug --dev
 ```
 
 Development chains:
@@ -93,7 +93,7 @@ similar to the following:
 $ mkdir my-chain-state
 
 // Use of that folder to store the chain state
-$ ./target/release/predictor-node --dev --base-path ./my-chain-state/
+$ ./target/release/prdctr-node --dev --base-path ./my-chain-state/
 
 // Check the folder structure created inside the base path after running the chain
 $ ls ./my-chain-state
@@ -135,7 +135,7 @@ Prerequisites:
    ```
 
    The resulting binary must exist at
-   `./target/release/predictor-node` (the path the Zombienet config
+   `./target/release/prdctr-node` (the path the Zombienet config
    points to).
 
 2. Install Zombienet — either download a release from the
@@ -173,7 +173,7 @@ whose signing key is in the local keystore. Each key needs:
 Start the node with a persistent base path so the keystore survives restarts:
 
 ```sh
-./target/release/predictor-node --chain local --base-path ./node-data --offchain-worker always
+./target/release/prdctr-node --chain local --base-path ./node-data --offchain-worker always
 ```
 
 When running more than one node on the same host, give each a free `--avn-port`
@@ -183,11 +183,11 @@ When running more than one node on the same host, give each a free `--avn-port`
 
 The keystore lives at `<base-path>/chains/<chain id>/keystore`, e.g.
 `./node-data/chains/prdctr_local_testnet/keystore` (`prdctr-dev` for `--dev`).
-Without `--base-path`, the default is `~/.local/share/predictor-node` on Linux.
+Without `--base-path`, the default is `~/.local/share/prdctr-node` on Linux.
 Use the same `--base-path` and `--chain` as the node:
 
 ```sh
-./target/release/predictor-node key insert \
+./target/release/prdctr-node key insert \
   --base-path ./node-data --chain local \
   --key-type nodk --scheme sr25519 --suri "//Ferdie/0"
 ```
@@ -207,7 +207,7 @@ curl -s -H 'Content-Type: application/json' http://127.0.0.1:9944 -d '{
   "params":["nodk","//Ferdie/0","<public key hex>"]}'
 ```
 
-Get the public key with `./target/release/predictor-node key inspect --scheme
+Get the public key with `./target/release/prdctr-node key inspect --scheme
 sr25519 "//Ferdie/0"`. Check a key with `author_hasKey`
 (`"params":["<public key hex>","nodk"]`).
 
@@ -241,7 +241,7 @@ weights for a pallet:
    `pallet_node_manager` — swap in your own pallet's name and accordingly for the output file.
 
    ```sh
-   ./target/release/predictor-node \
+   ./target/release/prdctr-node \
      benchmark \
      pallet \
      --pallet pallet_node_manager \
@@ -368,26 +368,27 @@ build the Docker container with the Substrate Node Template binary.
 
 ## Docker
 
-You can build and run the predictor-node using Docker. The provided `Containerfile` expects the release binary to be present in the build context root.
+You can build and run the prdctr-node using Docker. The provided `Containerfile` expects the release binary to be present in the build context root.
 
 ### Build the binary and Docker image locally
 
 Build the Docker image:
    ```sh
-   docker build -f Containerfile -t predictor-node:local target/release/
+   docker build -f Containerfile -t prdctr-node:local target/release/
    ```
 
 ### Run the node in Docker
 
 ```sh
 # Additional parameters might be needed to enable the ethereum bridge setup
-docker run --rm -it -p 9944:9944 -p 9933:9933 -p 30333:30333 predictor-node:local --dev
+docker run --rm -it -p 9944:9944 -p 9933:9933 -p 30333:30333 prdctr-node:local --dev
 ```
 
 ### Notes
 - The official CI/CD pipelines publish images to GitHub Container Registry (GHCR) tagged by commit SHA and release tag.
-- The Docker image expects the binary to be named `predictor-node` in the build context root.
-- For production or release images, use the published images from `ghcr.io/<owner>/predictor-node:<tag>`.
+- The Docker image expects the binary to be named `prdctr-node` in the build context root.
+- For production or release images, use the published images from `ghcr.io/<owner>/prdctr-node:<tag>`.
+- Releases up to v1.4.1 were published as `ghcr.io/prdctr-foundation/predictor-node`. That package is kept for existing deployments; new releases are published only as `ghcr.io/prdctr-foundation/prdctr-node`.
 
 
 ## Authors Key Generation Helper

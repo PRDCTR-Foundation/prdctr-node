@@ -2,7 +2,7 @@
 license = "GPL-3.0"
 authors = ["Galactic Markets Systems Team"]
 homepage = "https://predictor.io/"
-repository = "https://github.com/prdctr-foundation/predictor-node"
+repository = "https://github.com/PRDCTR-Foundation/prdctr-node"
 edition = "2021"
 version = "1.4.1"
 
