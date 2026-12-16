@@ -1,5 +1,5 @@
 [package]
-name = "predictor-node"
+name = "prdctr-node"
 description = "A predictor network node Substrate"
 version.workspace = true
 authors = { workspace = true }

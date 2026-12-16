@@ -76,8 +76,8 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           tag_name: ${{ steps.release.outputs.tag_name }}
           files: |
-            dist/predictor-node
-            dist/predictor-node.sha256
+            dist/prdctr-node
+            dist/prdctr-node.sha256
             dist/predictor_runtime.compact.compressed.wasm
             dist/predictor_runtime.compact.compressed.wasm.sha256
 
@@ -100,6 +100,6 @@ jobs:
           context: dist/
           file: ./Containerfile
           push: true
-          tags: ghcr.io/prdctr-foundation/predictor-node:${{ steps.release.outputs.tag_name }}
-          cache-from: type=gha,scope=predictor-node-docker
-          cache-to: type=gha,mode=max,scope=predictor-node-docker
+          tags: ghcr.io/prdctr-foundation/prdctr-node:${{ steps.release.outputs.tag_name }}
+          cache-from: type=gha,scope=prdctr-node-docker
+          cache-to: type=gha,mode=max,scope=prdctr-node-docker
